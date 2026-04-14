@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>回忆明信片生成器</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 足迹回顾 ✨</h1>
+            <p class="subtitle">记录你的闪亮时刻</p>
+        </header>
+
+        <div class="input-section">
+            <h2>输入你的回忆文本</h2>
+            <textarea id="text-input" placeholder="粘贴你的回忆文本...&#10;&#10;格式示例：&#10;你最近的闪亮时刻我都帮你记着呢～&#10;・3月20日 在【绿苑食堂】吃到了超好吃的红烧肉（那天你特别开心）&#10;・3月25日 第一次去图书馆6楼研究室自习到闭馆（那天你满是成就感）&#10;这些都是你的珍贵小回忆，愿你接下来的日子也能收获满满星光呀～"></textarea>
+            <input type="file" id="photo-input" accept="image/*" multiple>
+            <label for="photo-input" class="file-label">📷 上传照片（可选，可多选）</label>
+            <button id="generate-btn" onclick="generatePostcard()">生成明信片</button>
+        </div>
+
+        <div id="postcard-section" class="postcard-section hidden">
+            <h2>你的专属明信片</h2>
+            <div id="postcard-content" class="postcard-content">
+                <div class="postcard-header">
+                    <h1 class="postcard-title">💕 足迹回顾 💛</h1>
+                </div>
+                <div id="memories-grid" class="memories-grid"></div>
+                <div class="postcard-footer">
+                    <p>这些都是你的珍贵小回忆，愿你接下来的日子也能收获满满星光呀～✨</p>
+                </div>
+            </div>
+            <button onclick="downloadPostcard()">下载明信片</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
